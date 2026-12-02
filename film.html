@@ -7,7 +7,7 @@
 <meta name="description" content="Inside an instant photo: the layers of Polaroid integral film and how colour appears, from Seelah Events.">
 <link rel="icon" href="assets/seelah-logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&amp;family=Special+Elite&amp;family=Instrument+Serif&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&amp;family=Special+Elite&amp;family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0;background:#F3EBDD}
 a{color:#3E342B}a:hover{color:#7A5F50}
@@ -18,8 +18,6 @@ html{scroll-behavior:smooth}section[id]{scroll-margin-top:96px}
 .m-root{font-size:16px!important}
 .m-head{padding:10px 18px 6px!important;gap:4px!important}
 .m-logo{height:26px!important}.m-ev{font-size:15px!important}
-.m-nav{flex-wrap:nowrap!important;overflow-x:auto;width:100%;gap:0 20px!important;font-size:12.5px!important;scrollbar-width:none}
-.m-nav::-webkit-scrollbar{display:none}.m-nav a{white-space:nowrap;display:inline-flex;align-items:center;min-height:40px}
 section[id]{scroll-margin-top:100px}
 .m-hero{padding:36px 20px 64px!important;gap:44px!important}
 .m-sec{padding:64px 20px!important}.m-sec0{padding-bottom:0!important}
@@ -29,6 +27,18 @@ section[id]{scroll-margin-top:100px}
 .m-ggrid{gap:24px 16px!important}.m-gsq{flex-basis:130px!important}.m-gwd{flex-basis:90px!important}
 .m-btn{width:100%}
 }
+.m-burger{display:none}
+@media (max-width:1180px){
+.m-burger{display:inline-flex;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;padding:0 10px;margin-right:-10px;background:none;border:0;cursor:pointer;box-sizing:border-box}
+.m-burger span{display:block;height:2px;background:#3E342B;border-radius:2px;transition:transform .25s,opacity .2s}
+.m-burger.is-open span:nth-child(1){transform:translateY(7px) rotate(45deg)}.m-burger.is-open span:nth-child(2){opacity:0}.m-burger.is-open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.m-head{flex-wrap:wrap!important;justify-content:space-between!important;padding:8px 32px!important}
+.m-nav{display:none!important}
+.m-nav.is-open{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:0!important;width:100%;overflow:visible!important;font-size:14px!important;padding:4px 0 10px;border-top:1px dashed #B8A994}
+.m-nav.is-open a{min-height:46px;display:flex!important;align-items:center;border-bottom:1px dashed #D8CBB5}
+section[id]{scroll-margin-top:72px}
+}
+@media (max-width:640px){.m-head{padding:8px 20px!important}}
 @media (max-width:560px){.ss-h1{white-space:pre-line!important}.ss-key{right:14px!important;bottom:14px!important}}
 .ss-caret{display:inline-block;width:0;height:0.85em;border-left:3px solid #8A4A3A;margin-left:2px;vertical-align:-0.08em;animation:ss-blink 1s steps(1) infinite}
 @keyframes ss-blink{50%{opacity:0}}
@@ -50,12 +60,13 @@ section[id]{scroll-margin-top:100px}
 <img src="assets/seelah-logo.svg" class="m-logo" alt="Seelah" style="display: block; height: 32px; width: auto">
 <span class="m-ev" style="font-family: 'Instrument Serif', 'Cormorant Garamond', Georgia, serif; font-size: 18px; line-height: 1; letter-spacing: 0.02em; color: #4A3D31; position: relative; top: -2px">events</span>
 </a>
-<nav class="m-nav" aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 32px; font-size: 15px; line-height: 1.2; letter-spacing: 0.08em; text-transform: uppercase">
-<a href="index.html#craft" style="text-decoration: none">The craft</a>
+<button type="button" aria-controls="site-menu" class="m-burger " aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+<nav class="m-nav " id="site-menu" aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px clamp(14px, 1.8vw, 28px); font-size: 14px; line-height: 1.2; letter-spacing: 0.08em; text-transform: uppercase">
+<a href="index.html#packages" style="text-decoration: none">Packages</a>
 <a href="index.html#cameras" style="text-decoration: none">The cameras</a>
+<a href="index.html#process" style="text-decoration: none">Film process</a>
 <a href="#top" aria-current="page" style="text-decoration: none; color: #8A4A3A">Inside the print</a>
 <a href="index.html#how" style="text-decoration: none">How it works</a>
-<a href="index.html#packages" style="text-decoration: none">Packages</a>
 <a href="index.html#gallery" style="text-decoration: none">Gallery</a>
 <a href="index.html#enquire" style="text-decoration: none">Enquire</a>
 </nav>
@@ -120,5 +131,14 @@ section[id]{scroll-margin-top:100px}
 </footer>
 
 </div>
+<script>
+(function(){
+  var b=document.querySelector('.m-burger'), n=document.getElementById('site-menu');
+  if(!b||!n) return;
+  function set(o){ n.classList.toggle('is-open',o); b.classList.toggle('is-open',o); b.setAttribute('aria-expanded',o?'true':'false'); }
+  b.addEventListener('click',function(){ set(!n.classList.contains('is-open')); });
+  n.addEventListener('click',function(e){ if(e.target.closest('a')) set(false); });
+})();
+</script>
 </body>
 </html>
