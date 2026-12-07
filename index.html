@@ -187,7 +187,7 @@ section[id]{scroll-margin-top:72px}
 <p class="tm14" style="margin: 0 0 12px; font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; color: #2E2B28">Packages</p>
 <h2 class="m-h2" style="margin: 0; font-family: 'Special Elite', monospace; font-weight: 400; font-size: 40px; line-height: 1.25">Choose your roll.</h2>
 <div style="width: 120px; margin: 18px auto 0; border-top: 2px dashed #C0261C"></div>
-<p class="tm16" style="margin: 16px 0 0; color: #2E2B28; font-size: 14px">Not quite the right fit? We're happy to tailor something special for your day. <a href="#enquire" style="color: #C0261C; text-decoration: underline; text-underline-offset: 3px">Get in touch below.</a></p>
+<p class="tm16" style="margin: 16px 0 0; color: #2E2B28; font-size: 14px">Not quite the right fit? We're happy to tailor something special for your day. <a href="#enquire" data-pick-package="Custom / tailored" style="color: #C0261C; text-decoration: underline; text-underline-offset: 3px">Get in touch below.</a></p>
 </div>
 <div style="position: relative; padding-top: 8px">
 
@@ -770,6 +770,8 @@ section[id]{scroll-margin-top:72px}
   document.addEventListener('click',function(e){ var a=e.target&&e.target.closest&&e.target.closest('[data-bs-addon]'); if(!a) return; var f=document.querySelector('form.ss-enq'); if(!f) return;
     var sel=f.querySelector('select[name=package]'); if(sel&&sel.value==='Big Shot Session') sel.value='';
     var bi=f.querySelector('.eq-bsadd input'); if(bi) bi.checked=true; syncForm(); });
+  document.addEventListener('click',function(e){ var a=e.target&&e.target.closest&&e.target.closest('[data-pick-package]'); if(!a) return; var f=document.querySelector('form.ss-enq'); if(!f) return;
+    var sel=f.querySelector('select[name=package]'); if(sel) sel.value=a.getAttribute('data-pick-package'); syncForm(); });
   document.addEventListener('reset',function(e){ if(e.target&&e.target.matches&&e.target.matches('form.ss-enq')) setTimeout(syncForm,0); },true);
   syncForm();
 })();</script>
